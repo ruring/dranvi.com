@@ -3,7 +3,7 @@
 > AI는 그대로, 말썽꾸러기 전력 피크만 제어합니다.
 > Keep the AI as it is — we tame only the troublesome power peaks.
 
-Dranvi Inc. is a Korean deep-tech startup (founded 2026-07-03, Pangyo Startup Campus, Seongnam) that builds **EdgeGuard**, an **AI Runtime Control** software layer. EdgeGuard watches power, temperature and queue telemetry *while AI is running* and intervenes before a power peak overshoots — without changing the AI model, application code, OS/driver, or hardware. Install it; remove it and the system is restored.
+Dranvi Co.,Ltd. (주식회사 드란비) is a Korean deep-tech startup (founded 2026-07-03, Pangyo Startup Campus, Seongnam) that builds **CUENEL** (큐넬, formerly EdgeGuard), an **AI Runtime Control** software layer. CUENEL watches power, temperature and queue telemetry *while AI is running* and intervenes before a power peak overshoots — without changing the AI model, application code, OS/driver, or hardware. Install it; remove it and the system is restored.
 
 드란비는 AI 실행 중 발생하는 전력·발열 피크를 소프트웨어만으로 제어하는 AI Runtime Control 기업입니다. 모델·코드·하드웨어를 바꾸지 않고 설치만 하며, 제거하면 원상복구됩니다.
 
@@ -24,7 +24,7 @@ Dranvi Inc. is a Korean deep-tech startup (founded 2026-07-03, Pangyo Startup Ca
 ## Technology & IP
 - Closed loop applied to the AI execution layer: sense → judge → intervene → preserve → record. Deterministic (non-learning) rules, so behavior is reproducible and explainable. Control results are logged as raw, tamper-evident records ("Evidence Kit").
 - Two modes: speed-preserving (conservative) and peak-suppressing (aggressive).
-- Patents: 15 applications filed — 6 US provisional applications + 8 Korean applications + 1 PCT international application (2026-11). Fields: AI runtime execution control, power governance, power-peak prediction, power–performance efficiency control, distributed AI execution control. Trademarks DRANVI / 드란비 filed.
+- Patents: 16 applications filed — 6 US provisional applications + 9 Korean applications + 1 PCT international application (2026-11). Fields: AI runtime execution control, power governance, power-peak prediction, power–performance efficiency control, distributed AI execution control, grid-interactive power control. Trademarks DRANVI / 드란비 / CUENEL / 큐넬 filed.
 - Scope: compute systems in general — currently validated on NVIDIA GPUs and Jetson-class edge boards.
 
 ## Who it is for
