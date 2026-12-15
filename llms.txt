@@ -24,7 +24,7 @@ Dranvi Co.,Ltd. (주식회사 드란비) is a Korean deep-tech startup (founded 
 ## Technology & IP
 - Closed loop applied to the AI execution layer: sense → judge → intervene → preserve → record. Deterministic (non-learning) rules, so behavior is reproducible and explainable. Control results are logged as raw, tamper-evident records ("Evidence Kit").
 - Two modes: speed-preserving (conservative) and peak-suppressing (aggressive).
-- Patents: 16 applications filed — 6 US provisional applications + 9 Korean applications + 1 PCT international application (2026-11). Fields: AI runtime execution control, power governance, power-peak prediction, power–performance efficiency control, distributed AI execution control, grid-interactive power control. Trademarks DRANVI / 드란비 / CUENEL / 큐넬 filed.
+- Patents: 18 applications filed — 6 US provisional applications + 10 Korean applications + 2 PCT international applications. Fields: AI runtime execution control, power governance, power-peak prediction, power–performance efficiency control, distributed AI execution control, grid-interactive power control. Trademarks DRANVI / 드란비 / CUENEL / 큐넬 filed.
 - Scope: compute systems in general — currently validated on NVIDIA GPUs and Jetson-class edge boards.
 
 ## Who it is for
@@ -36,7 +36,7 @@ Per-device license for edge equipment (onboarding fee + per-unit), per-node subs
 
 ## Team
 - Park Jiyoon (박지윤), CEO — 17 years in systems/embedded/platform development; PhD-course completion (computer engineering); author of the patent filings.
-- Jung Yongbeom (정용범), CTO — 17 years in embedded and AI control. Both delivered the real-time control system for the PyeongChang 2018 Olympic opening ceremony.
+- Jung Yongbeom (정용범), CTO — 17 years in embedded and AI control.
 
 ## Contact
 - Email: contact@dranvi.com
