@@ -51,7 +51,7 @@ Dranvi does not claim throughput improvement. Dranvi does not claim savings beyo
 - Total: 18 patent applications filed (6 US provisional + 10 Korean + 2 PCT).
 - US provisional applications: 6 filed (2025-07 ~ 2026-03).
 - Korean applications (10), including: AI-RAN power governance (2026-07); external-signal-based runtime execution control (2026-08); execution-state-based distributed AI execution control (2026-09); AI execution stabilization, compute-intensity control and semantic governance (3, 2026-10); predictive power-peak judgment from execution information (2026-10); power–performance efficiency control based on execution response (2026-11); grid-interactive power control for AI data centers (2026-11).
-- PCT international applications (2), including: AI runtime execution control (filed 2026-11).
+- PCT international applications (2): AI runtime execution control (filed 2026-11); AI runtime governance — execution-state-based control (filed 2026-12).
 - Trademarks: DRANVI, 드란비 (classes 09/42).
 
 ## 8. Team
