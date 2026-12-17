@@ -440,6 +440,34 @@ window.DRANVI_FAMILY = {
                     "createdAt": "2026-10-16T07:26:09.531Z"
                 }
             ]
+        },
+        {
+            "number": "013",
+            "slug": "013",
+            "name": "드란비 13호",
+            "nameLines": [
+                "드란비 13호"
+            ],
+            "guardian": "이준호",
+            "location": "Guardian Space",
+            "adoptionDate": "2026.12.17",
+            "description": [
+                "한국생산성본부(KPC) 경영컨설팅센터 전문위원",
+                "※ 한전KDN 벤처성장 컨설팅을 맡아 주심"
+            ],
+            "currentPhotoLabel": "현재 사진 준비 중",
+            "currentPhotoUrl": "",
+            "logs": [
+                {
+                    "id": "5e391861-93e0-4a1d-9707-34a9090ed402",
+                    "date": "2026.12.17",
+                    "title": "입양 준비 완료!",
+                    "content": "이 작은 식물은 오늘부터 보호자님과 함께 자라납니다. 드란비가 관계를 기억하는 방식으로, 첫 시간을 남겨둡니다.",
+                    "photoUrl": "",
+                    "hasPhoto": false,
+                    "createdAt": "2026-12-17T06:06:04.189Z"
+                }
+            ]
         }
     ]
 };
