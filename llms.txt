@@ -24,7 +24,7 @@ Dranvi Co.,Ltd. (주식회사 드란비) is a Korean deep-tech startup (founded 
 ## Technology & IP
 - Closed loop applied to the AI execution layer: sense → judge → intervene → preserve → record. Deterministic (non-learning) rules, so behavior is reproducible and explainable. Control results are logged as raw, tamper-evident records ("Evidence Kit").
 - Two modes: speed-preserving (conservative) and peak-suppressing (aggressive).
-- Patents: 18 applications filed — 6 US provisional applications + 10 Korean applications + 2 PCT international applications. Fields: AI runtime execution control, power governance, power-peak prediction, power–performance efficiency control, distributed AI execution control, grid-interactive power control. Trademarks DRANVI / 드란비 / CUENEL / 큐넬 filed.
+- Patents: 19 applications filed — 6 US provisional applications + 11 Korean applications + 2 PCT international applications. Fields: AI runtime execution control, power governance, power-peak prediction, power–performance efficiency control, distributed AI execution control, grid-interactive power control. Trademarks DRANVI / 드란비 / CUENEL / 큐넬 filed.
 - Scope: compute systems in general — currently validated on NVIDIA GPUs and Jetson-class edge boards.
 
 ## Who it is for
