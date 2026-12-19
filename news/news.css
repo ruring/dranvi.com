@@ -48,6 +48,14 @@
 
 .news-post p { margin-bottom: 1.1rem; color: #c8c8c8; line-height: 1.85; }
 
+.news-post-links-title { margin: 2rem 0 0.75rem; font-size: 1rem; }
+
+.news-post-links { margin: 0; padding-left: 1.1rem; color: #c8c8c8; line-height: 1.9; }
+
+.news-post-links a { color: var(--accent-color); text-decoration: none; }
+
+.news-post-links a:hover { text-decoration: underline; }
+
 .news-footer { padding-top: 2.5rem; color: var(--text-secondary); font-size: 0.85rem; text-align: center; }
 
 .news-footer a { color: var(--text-primary); text-decoration: none; }

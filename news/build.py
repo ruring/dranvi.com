@@ -10,6 +10,8 @@
   url    기사 주소. 누르면 새 탭으로 열림
   shot   (url이 없을 때) img/ 안의 기사 스크린샷 파일 이름. 누르면 그림이 열림
   id + body  (자체 뉴스) id는 영문 파일 이름, body는 문단 목록. <id>.html 글 페이지가 만들어짐
+  post_photo (선택, 자체 뉴스) 글 페이지에 쓰는 큰 사진 (1200x800). 없으면 photo를 씀
+  links      (선택, 자체 뉴스) 글 아래 관련 링크 목록 [{"label": "...", "url": "..."}]
 
 실행: python news/build.py
 """
@@ -35,7 +37,7 @@ HEAD = """<!DOCTYPE html>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../styles.css?v=20261219e">
-    <link rel="stylesheet" href="news.css?v=20261219">
+    <link rel="stylesheet" href="news.css?v=20261219b">
 </head>
 
 <body>
@@ -86,6 +88,14 @@ def card(it):
                            it['date'], fmt_date(it['date']), E(it['title']), sub, E(it['source']))
 
 
+def links_html(it):
+    if not it.get('links'):
+        return ''
+    rows = '\n'.join('                <li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (E(l['url'], quote=True), E(l['label']))
+                     for l in it['links'])
+    return '\n            <h2 class="news-post-links-title">관련 링크</h2>\n            <ul class="news-post-links">\n%s\n            </ul>' % rows
+
+
 def main():
     items = json.load(io.open(os.path.join(HERE, 'news.json'), encoding='utf-8'))
     items = sorted(items, key=lambda x: x['date'], reverse=True)  # 같은 날짜는 적힌 순서 유지
@@ -121,11 +131,12 @@ def main():
             <p class="eyebrow">Dranvi News</p>
             <h1>%s</h1>
             <p class="news-post-meta"><time datetime="%s">%s</time> · %s</p>
-            <img class="news-post-photo" src="img/%s" alt="" width="640" height="400">
-%s
+            <img class="news-post-photo" src="img/%s" alt="" width="%d" height="%d">
+%s%s
         </article>
-""" % (E(it['title']), it['date'], fmt_date(it['date']), E(it['source']), E(it['photo'], quote=True),
-       '\n'.join('            <p>%s</p>' % E(x) for x in it['body'])) + FOOT
+""" % (E(it['title']), it['date'], fmt_date(it['date']), E(it['source']),
+       E(it.get('post_photo') or it['photo'], quote=True), 1200 if it.get('post_photo') else 640, 800 if it.get('post_photo') else 400,
+       '\n'.join('            <p>%s</p>' % E(x) for x in it['body']), links_html(it)) + FOOT
         io.open(os.path.join(HERE, it['id'] + '.html'), 'w', encoding='utf-8', newline='\n').write(p)
     print('built', len(items), 'items')
 
