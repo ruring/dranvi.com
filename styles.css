@@ -406,7 +406,7 @@ main {
     transition: max-height 0.3s cubic-bezier(0.8, 0, 0.2, 1);
 }
 
-/* Member badges (footer): NVIDIA Inception, KOVWA */
+/* Member badges (footer): NVIDIA Inception, venture certification mark, KOVWA */
 .member-badge {
     display: flex;
     justify-content: center;
@@ -428,6 +428,10 @@ main {
 
 .member-badge img.badge-kovwa {
     padding: 25px 16px;
+}
+
+.member-badge img.badge-venture {
+    padding: 20px 18px;
 }
 
 .legal-line {
