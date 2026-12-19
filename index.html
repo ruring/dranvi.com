@@ -53,7 +53,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261219d">
+    <link rel="stylesheet" href="styles.css?v=20261219e">
 </head>
 
 <body>
@@ -279,14 +279,21 @@
                 </div>
             </div>
 
-            <div class="timeline">
+            <div class="timeline" id="timeline">
                 <div class="timeline-year fade-in-scroll">2026</div>
 
-                <button type="button" class="timeline-more" id="timeline-more" aria-expanded="false" aria-controls="timeline-older">
-                    <span data-lang="ko"><span class="when-closed">1~9월 전체 연혁 보기</span><span class="when-open">1~9월 접기</span></span>
-                    <span data-lang="en" style="display:none;"><span class="when-closed">Show January–September</span><span class="when-open">Hide January–September</span></span>
-                    <span class="timeline-more-arrow" aria-hidden="true">▾</span>
-                </button>
+                <div class="timeline-controls">
+                    <button type="button" class="timeline-more" id="timeline-more" aria-expanded="false" aria-controls="timeline-older">
+                        <span data-lang="ko"><span class="when-closed">1~9월 전체 연혁 보기</span><span class="when-open">1~9월 접기</span></span>
+                        <span data-lang="en" style="display:none;"><span class="when-closed">Show January–September</span><span class="when-open">Hide January–September</span></span>
+                        <span class="timeline-more-arrow" aria-hidden="true">▾</span>
+                    </button>
+                    <button type="button" class="timeline-more open" id="timeline-press" aria-pressed="true">
+                        <span data-lang="ko"><span class="when-closed">뉴스 보도 보기</span><span class="when-open">뉴스 보도 접기</span></span>
+                        <span data-lang="en" style="display:none;"><span class="when-closed">Show press coverage</span><span class="when-open">Hide press coverage</span></span>
+                        <span class="timeline-more-arrow" aria-hidden="true">▾</span>
+                    </button>
+                </div>
                 <div class="timeline-older" id="timeline-older" hidden>
                 <div class="timeline-item fade-in-scroll">
                     <span class="timeline-date">01</span>
@@ -453,8 +460,8 @@
                             <li><strong>실행 상태 기반 분산 AI 실행 제어 기술 국내 특허 출원</strong></li>
                             <li><strong>「더하기 창업」(경제계 주도 대국민 창업·육성 프로젝트) 최종 선정</strong></li>
                             <li><strong>2026 ICT 스마트 디바이스 전국 공모전(과학기술정보통신부) 결선 진출</strong></li>
-                            <li><strong>와우테일·코리아스타트업포스트·beSUCCESS·벤처타임즈·elec4 보도</strong> — NVIDIA Inception 선정 및 첫 유상 PoC 완료</li>
-                            <li><strong>AVING NEWS 보도</strong> — AIoT 국제전시회 2026 참가, AI 실행 제어 솔루션 EdgeGuard 소개</li>
+                            <li class="tl-press"><strong>와우테일·코리아스타트업포스트·beSUCCESS·벤처타임즈·elec4 보도</strong> — NVIDIA Inception 선정 및 첫 유상 PoC 완료</li>
+                            <li class="tl-press"><strong>AVING NEWS 보도</strong> — AIoT 국제전시회 2026 참가, AI 실행 제어 솔루션 EdgeGuard 소개</li>
                             <li><strong>2026 학생 창업유망팀 300+(U300+) 학생창업 페스티벌 참가 선정</strong> — 9월 30일~10월 2일, 일산 KINTEX</li>
                             <li><strong>예비창업패키지 2단계(사업화) 지원 예정자 선정</strong></li>
                             <li><strong>2026 경기도 동반성장 페어 참가</strong> — 수요 대기업 13개사 역지목, 7개사와 1:1 상담</li>
@@ -469,8 +476,8 @@
                             <li><strong>Filed a Korean patent application on execution-state-based distributed AI execution control</strong></li>
                             <li><strong>Selected for “Deohagi Changup” (+Startup), a nationwide startup program led by the Korean business community</strong></li>
                             <li><strong>Advanced to the finals of the 2026 ICT Smart Device National Competition (Ministry of Science and ICT)</strong></li>
-                            <li><strong>Featured in Wowtale, Korea Startup Post, beSUCCESS, Venture Times, and elec4</strong> — NVIDIA Inception acceptance and first paid PoC</li>
-                            <li><strong>Featured in AVING NEWS</strong> — EdgeGuard, an AI execution control solution, at AIoT Korea Exhibition 2026</li>
+                            <li class="tl-press"><strong>Featured in Wowtale, Korea Startup Post, beSUCCESS, Venture Times, and elec4</strong> — NVIDIA Inception acceptance and first paid PoC</li>
+                            <li class="tl-press"><strong>Featured in AVING NEWS</strong> — EdgeGuard, an AI execution control solution, at AIoT Korea Exhibition 2026</li>
                             <li><strong>Selected to exhibit at the Student Startup Festival of the U300+ program</strong> — Sep 30 to Oct 2, KINTEX, Goyang</li>
                             <li><strong>Selected for Stage 2 (commercialization) of the Pre-Startup Package program</strong></li>
                             <li><strong>Participated in the 2026 Gyeonggi Win-Win Growth Fair</strong> — shortlisted by 13 demand-side corporations, 1:1 consultations with 7</li>
@@ -496,8 +503,8 @@
                             <li><strong>딥테크 사업화 페스티벌 투자상담관 참여기업 확정</strong> — 11월 12일, 대전컨벤션센터</li>
                             <li><strong>디캠프 CJ인베스트먼트 오피스아워 선정</strong></li>
                             <li><strong>2026 경기 스타트업 서밋(G-SUMMIT 2026) 전시 참가</strong> — 10월 14~15일, 수원컨벤션센터</li>
-                            <li><strong>이데일리·머니투데이·뉴스1 등 9개 매체 보도</strong> — ICT 스마트 디바이스 전국 공모전 대상 수상</li>
-                            <li><strong>수원특례시 보도자료</strong> — 2026 창업오디션 아이디어 분야 최우수상 수상</li>
+                            <li class="tl-press"><strong>이데일리·머니투데이·뉴스1 등 9개 매체 보도</strong> — ICT 스마트 디바이스 전국 공모전 대상 수상</li>
+                            <li class="tl-press"><strong>수원특례시 보도자료</strong> — 2026 창업오디션 아이디어 분야 최우수상 수상</li>
                         </ul>
                         <ul class="timeline-list" data-lang="en" style="display:none;">
                             <li><strong>Won the Grand Prize (General Division) at the 2026 ICT Smart Device National Competition</strong> — Award of the Deputy Prime Minister and Minister of Science and ICT</li>
@@ -511,8 +518,8 @@
                             <li><strong>Confirmed as a participant in the Deep-Tech Commercialization Festival investment consultation booth</strong> — Nov 12, Daejeon Convention Center</li>
                             <li><strong>Selected for D.CAMP office hours with CJ Investment</strong></li>
                             <li><strong>Exhibited at G-SUMMIT 2026, the Gyeonggi Startup Summit</strong> — Oct 14–15, Suwon Convention Center</li>
-                            <li><strong>Featured in Edaily, Money Today, News1, and six other outlets</strong> — Grand Prize at the ICT Smart Device National Competition</li>
-                            <li><strong>Named in a Suwon Special City press release</strong> — Top Excellence Award (Idea Division) at the 2026 Startup Audition</li>
+                            <li class="tl-press"><strong>Featured in Edaily, Money Today, News1, and six other outlets</strong> — Grand Prize at the ICT Smart Device National Competition</li>
+                            <li class="tl-press"><strong>Named in a Suwon Special City press release</strong> — Top Excellence Award (Idea Division) at the 2026 Startup Audition</li>
                         </ul>
                     </div>
                 </div>
@@ -530,9 +537,9 @@
                             <li><strong>2026 AIoT 국제전시회 경기도 공동관 전시 참가</strong> — 11월 3~5일, 코엑스 D홀</li>
                             <li><strong>2026 AIoT 신제품·솔루션 발표회 발표</strong> — 11월 3일, 코엑스</li>
                             <li><strong>제3회 신격호 롯데 청년기업가대상 장려상 수상</strong> — 11월 26일 결선</li>
-                            <li><strong>코리아스타트업포스트 보도</strong> — GPU 순간 전력 저감, 유상 계약 5건</li>
-                            <li><strong>빅데이터뉴스 보도</strong> — 테크브릿지 참여기업, EdgeGuard의 AI 실행 중 GPU 전력 피크 제어</li>
-                            <li><strong>유니콘팩토리(머니투데이)·스타트업레시피·청년투데이·글로벌뉴스통신 등 보도</strong> — 신격호 롯데 청년기업가대상 장려상 수상</li>
+                            <li class="tl-press"><strong>코리아스타트업포스트 보도</strong> — GPU 순간 전력 저감, 유상 계약 5건</li>
+                            <li class="tl-press"><strong>빅데이터뉴스 보도</strong> — 테크브릿지 참여기업, EdgeGuard의 AI 실행 중 GPU 전력 피크 제어</li>
+                            <li class="tl-press"><strong>유니콘팩토리(머니투데이)·스타트업레시피·청년투데이·글로벌뉴스통신 등 보도</strong> — 신격호 롯데 청년기업가대상 장려상 수상</li>
                         </ul>
                         <ul class="timeline-list" data-lang="en" style="display:none;">
                             <li><strong>Filed one PCT international application under the company name</strong> — AI runtime execution control</li>
@@ -544,9 +551,9 @@
                             <li><strong>Exhibited at the Gyeonggi Province pavilion, AIoT Korea Exhibition 2026</strong> — Nov 3–5, COEX Hall D, Seoul</li>
                             <li><strong>Presented at the AIoT Korea 2026 New Product &amp; Solution Showcase</strong> — Nov 3, COEX</li>
                             <li><strong>Encouragement Award, 3rd Shin Kyuk-ho Lotte Young Entrepreneur Awards</strong> — final on Nov 26</li>
-                            <li><strong>Featured in Korea Startup Post</strong> — reducing instantaneous GPU power, five paid contracts</li>
-                            <li><strong>Featured in The Big Data News</strong> — TechBridge participant; EdgeGuard controlling GPU power peaks during AI execution</li>
-                            <li><strong>Featured in Unicorn Factory (Money Today), Startup Recipe, Youth Today, Global News Agency, and others</strong> — Encouragement Award at the Shin Kyuk-ho Lotte Young Entrepreneur Awards</li>
+                            <li class="tl-press"><strong>Featured in Korea Startup Post</strong> — reducing instantaneous GPU power, five paid contracts</li>
+                            <li class="tl-press"><strong>Featured in The Big Data News</strong> — TechBridge participant; EdgeGuard controlling GPU power peaks during AI execution</li>
+                            <li class="tl-press"><strong>Featured in Unicorn Factory (Money Today), Startup Recipe, Youth Today, Global News Agency, and others</strong> — Encouragement Award at the Shin Kyuk-ho Lotte Young Entrepreneur Awards</li>
                         </ul>
                     </div>
                 </div>
@@ -688,7 +695,7 @@
         </section>
     </main>
 
-    <script src="script.js?v=20261107"></script>
+    <script src="script.js?v=20261219"></script>
 </body>
 
 </html>

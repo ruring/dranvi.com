@@ -525,7 +525,9 @@ main {
     .ach-grid li:first-child { grid-column: auto; }
 }
 /* Timeline: older months collapsed */
-.timeline-more { margin: 0.25rem 0 1.5rem 1.5rem; background: transparent; color: var(--accent-color); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.9rem; font-family: inherit; cursor: pointer; }
+.timeline-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.25rem 0 1.5rem 1.5rem; }
+.timeline.press-hidden .tl-press { display: none; }
+.timeline-more { margin: 0; background: transparent; color: var(--accent-color); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.9rem; font-family: inherit; cursor: pointer; }
 .timeline-more:hover { border-color: var(--accent-color); }
 .timeline-more .when-open { display: none; }
 .timeline-more.open .when-open { display: inline; }

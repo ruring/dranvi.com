@@ -69,6 +69,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Timeline: show/hide press coverage lines
+    const tlPress = document.getElementById('timeline-press');
+    const tlRoot = document.getElementById('timeline');
+    if (tlPress && tlRoot) {
+        tlPress.addEventListener('click', () => {
+            const hidden = tlRoot.classList.toggle('press-hidden');
+            tlPress.classList.toggle('open', !hidden);
+            tlPress.setAttribute('aria-pressed', String(!hidden));
+        });
+    }
+
     // FAQ Accordion Toggle
     const faqCards = document.querySelectorAll('.faq-card');
     faqCards.forEach(card => {
