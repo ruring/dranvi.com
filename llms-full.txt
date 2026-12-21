@@ -12,7 +12,7 @@ What CUENEL does not do: it does not modify the AI model, application code, OS o
 
 Two operating modes:
 - Conservative (speed-preserving): intervenes only at the moment of an overshoot. Measured: power −12.0% with 0.0% compute-speed loss (RTX 4080 SUPER, 7-hour continuous run, peak exceedances 3,205 → 16).
-- Aggressive (peak-suppressing): deeper suppression that trades some speed. Measured: p99 power peak −39.8% (RTX 4080 SUPER).
+- Aggressive (peak-suppressing): deeper suppression that trades some speed (measured on RTX 4080 SUPER).
 
 ## 3. Why peaks matter
 AI inference does not draw power evenly; it spikes. With many devices or servers the spikes overlap and the facility has to be designed for the maximum, so capacity is tied up for load that rarely occurs. In data centers the peak sets contracted power, rack density and expansion timing; in battery-powered edge equipment the peak destabilizes motors and sensors and shortens runtime. Existing tools either monitor after the fact (DCIM, Grafana, DCGM), cap power statically without knowing where performance breaks, or add hardware (UPS, ESS, cooling). EdgeGuard is the missing layer: intervention during execution, software only.
@@ -22,7 +22,7 @@ AI inference does not draw power evenly; it spikes. With many devices or servers
 |---|---|---|
 | Independent third-party technical verification (2026-07) | Peak-exceedance events 20 → 0; inference output SHA-256 100% identical; average power −8.3%; throughput drop ≤5.4%; 1-hour continuous run without failure | RTX 4080 SUPER, 2×2 crossover design, 5 Hz independent power metering; not a public certification |
 | Conservative mode | Power −12.0%, compute-speed loss 0.0%, exceedances 3,205 → 16 | RTX 4080 SUPER, 7-hour continuous run |
-| Aggressive mode | p99 power peak −39.8% | RTX 4080 SUPER |
+| Aggressive mode | Deeper power-peak suppression, with some speed traded | RTX 4080 SUPER |
 | Edge board | Peak power −6.1%, efficiency index +27.9% | NVIDIA Jetson Nano, 10 W class |
 | Server-class GPUs | Power-peak reduction confirmed on all three models | H100, A100, L40S in a cloud environment (2026-09) |
 | Trade-off curve (internal measurement) | ≤10% saving: little or no slowdown; 10–20%: ~3–7% slowdown; >20%: slowdown grows faster than saving | RTX 4080 SUPER clock/cap sweep, 2026-08 |

@@ -43,7 +43,7 @@
           "applicationCategory": "Infrastructure software",
           "operatingSystem": "Linux, Windows (NVIDIA GPU / Jetson)",
           "creator": {"@id": "https://dranvi.com/#org"},
-          "description": "AI Runtime Control layer that senses power, temperature and queue telemetry during AI execution and intervenes before a power peak overshoots. Software only; no model, code or hardware changes; removable with full restoration. Verified: peak-exceedance events 20 to 0 and SHA-256-identical inference output in an independent third-party test; power -12.0% with 0.0% compute-speed loss (RTX 4080 SUPER, conservative mode); p99 power peak -39.8% in aggressive mode.",
+          "description": "AI Runtime Control layer that senses power, temperature and queue telemetry during AI execution and intervenes before a power peak overshoots. Software only; no model, code or hardware changes; removable with full restoration. Verified: peak-exceedance events 20 to 0 and SHA-256-identical inference output in an independent third-party test; power -12.0% with 0.0% compute-speed loss (RTX 4080 SUPER, conservative mode); an aggressive mode trades some speed for deeper power-peak suppression.",
           "featureList": ["Runtime power-peak suppression", "Speed-preserving and peak-suppressing modes", "Deterministic, explainable control rules", "Signed Evidence Kit logs", "No model/code/hardware change"],
           "url": "https://dranvi.com/"
         }
@@ -53,7 +53,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261219f">
+    <link rel="stylesheet" href="styles.css?v=20261221a">
 </head>
 
 <body>
@@ -143,6 +143,35 @@
                     <li>MRV (Measurement, Reporting, Verification) based operation logging</li>
                     <li>Support for safe AI execution in Edge & Cloud environments</li>
                 </ul>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="content-section" id="services">
+            <h3 class="section-title fade-in-scroll">Services</h3>
+
+            <div data-lang="ko">
+                <h4 class="service-title">CUENEL 에너지효율 진단·자문 컨설팅</h4>
+                <p class="section-intro">AI 서버·엣지 장비의 GPU 전력 사용을 진단하고, 서비스 품질을 지키는 범위에서 전력을 덜 쓰는 운영 기준을 제안합니다.</p>
+                <ul class="feature-list">
+                    <li><span class="highlight">① 진단</span> — 현재 전력 패턴과 응답 시간을 측정합니다.</li>
+                    <li><span class="highlight">② 운영 기준 제안</span> — 장비별 전력 상한과 운영점을 권고합니다.</li>
+                    <li><span class="highlight">③ 검증·보고</span> — 적용 전후 전력량과 응답 시간을 실측 리포트로 제공합니다.</li>
+                </ul>
+                <p class="service-note">도입·운용 기술 자문과 유지관리도 함께 제공합니다.</p>
+                <p class="service-note">문의: <a href="mailto:contact@dranvi.com">contact@dranvi.com</a></p>
+            </div>
+
+            <div data-lang="en" style="display:none;">
+                <h4 class="service-title">CUENEL Energy-Efficiency Assessment &amp; Advisory</h4>
+                <p class="section-intro">We assess GPU power usage on AI servers and edge devices and recommend operating settings that use less power while keeping service quality.</p>
+                <ul class="feature-list">
+                    <li><span class="highlight">① Assessment</span> — measure current power patterns and response times.</li>
+                    <li><span class="highlight">② Recommendation</span> — propose per-device power limits and operating points.</li>
+                    <li><span class="highlight">③ Verification &amp; report</span> — deliver measured before/after energy and latency reports.</li>
+                </ul>
+                <p class="service-note">We also provide technical advisory and maintenance for deployment and operation.</p>
+                <p class="service-note">Contact: <a href="mailto:contact@dranvi.com">contact@dranvi.com</a></p>
             </div>
         </section>
 

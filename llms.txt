@@ -10,7 +10,7 @@ Dranvi Co.,Ltd. (주식회사 드란비) is a Korean deep-tech startup (founded 
 ## Verified numbers (조건 명시 · 2026-09 기준)
 - Independent third-party technical verification (2026-07): **peak-exceedance events 20 → 0**, inference output **SHA-256 100% identical**, average power −8.3%, throughput drop within 5.4%, 1-hour continuous run without failure. (Not a public certification.)
 - RTX 4080 SUPER, conservative mode, 7-hour continuous run: **power −12.0%, compute-speed loss 0.0%**, peak exceedances 3,205 → 16.
-- RTX 4080 SUPER, aggressive mode: **p99 power peak −39.8%** (trades some speed for deeper peak suppression; customer-selectable).
+- RTX 4080 SUPER, aggressive mode: deeper power-peak suppression in exchange for some speed (customer-selectable).
 - NVIDIA Jetson Nano (10 W-class edge board): peak power −6.1%, efficiency index +27.9%.
 - Server-class GPUs (H100, A100, L40S, cloud): power-peak reduction confirmed on all three (2026-09).
 - Measured trade-off: up to ~10% power reduction with little or no slowdown; 10–20% reduction costs roughly 3–7% speed; beyond ~20% the speed cost grows faster than the saving. Dranvi does not claim savings beyond what has been measured.
