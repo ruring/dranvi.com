@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>DRANVI QUEST LOG</title>
+<style>
+  :root {
+    --night: #070b1f;
+    --panel: #121838;
+    --panel-2: #1a2250;
+    --line: #2c3a7a;
+    --gold: #f6c945;
+    --gold-dark: #a8791a;
+    --blue: #3b82f6;
+    --sky: #8ec5ff;
+    --green: #4ade80;
+    --text: #eef2ff;
+    --muted: #9aa6d6;
+    --lock: #56608f;
+    --mono: "D2Coding", "Consolas", "Cascadia Mono", "Malgun Gothic", monospace;
+    --body: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--night);
+    background-image:
+      radial-gradient(#ffffff 1px, transparent 1.5px),
+      radial-gradient(#8ec5ff 1px, transparent 1.5px),
+      radial-gradient(#f6c945 1px, transparent 1.5px);
+    background-size: 190px 170px, 260px 230px, 410px 370px;
+    background-position: 20px 30px, 110px 90px, 60px 200px;
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.5;
+    padding: 28px 16px 60px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+
+  /* 픽셀 테두리 상자 */
+  .box {
+    background: var(--panel);
+    border: 4px solid var(--text);
+    box-shadow: 0 0 0 4px var(--night), 0 0 0 8px var(--line), 10px 14px 0 0 rgba(0,0,0,.45);
+    margin: 0 8px 40px;
+  }
+
+  /* 제목 화면 */
+  .title { text-align: center; padding: 30px 16px 26px; position: relative; }
+  .title .small { font-family: var(--mono); color: var(--sky); letter-spacing: .35em; font-size: 13px; }
+  .title h1 {
+    font-family: var(--mono); font-size: clamp(34px, 7vw, 64px); letter-spacing: .08em; line-height: 1.1;
+    color: var(--gold); text-shadow: 4px 4px 0 var(--gold-dark), 8px 8px 0 rgba(0,0,0,.5); margin: 10px 0 8px;
+  }
+  .title .sub { color: var(--text); font-size: 17px; font-weight: 700; }
+  .title .press { font-family: var(--mono); color: var(--muted); font-size: 13px; margin-top: 14px; animation: blink 1.2s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* 플레이어 카드 */
+  .player { display: grid; grid-template-columns: 150px 1fr; gap: 22px; padding: 22px; align-items: center; }
+  .sprite { width: 150px; height: 150px; background: var(--panel-2); border: 4px solid var(--line); display: grid; place-items: center; }
+  .sprite svg { width: 128px; height: 128px; animation: hop 1s steps(2) infinite; shape-rendering: crispEdges; }
+  @keyframes hop { 50% { transform: translateY(-6px); } }
+  .pname { font-family: var(--mono); font-size: 26px; color: var(--gold); letter-spacing: .06em; }
+  .pname span { color: var(--text); font-size: 15px; margin-left: 10px; letter-spacing: 0; font-family: var(--body); }
+  .pinfo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; margin: 10px 0 12px; font-size: 14.5px; }
+  .pinfo b { font-family: var(--mono); color: var(--sky); font-weight: 400; margin-right: 8px; }
+  .bar { height: 22px; border: 3px solid var(--text); background: #0a0f28; position: relative; }
+  .bar i { display: block; height: 100%; width: 0; background: repeating-linear-gradient(90deg, var(--green) 0 14px, #2fbf68 14px 16px); transition: width 1.2s steps(12); }
+  .bar em { position: absolute; inset: 0; display: grid; place-items: center; font: 700 12px var(--mono); font-style: normal; color: #fff; text-shadow: 1px 1px 0 #000; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 4px solid var(--line); }
+  .stat { padding: 14px 8px; text-align: center; border-right: 4px solid var(--line); }
+  .stat:last-child { border-right: 0; }
+  .stat .n { font: 700 34px var(--mono); color: var(--gold); text-shadow: 3px 3px 0 var(--gold-dark); }
+  .stat .l { font-size: 13.5px; color: var(--muted); }
+
+  /* 퀘스트 줄 */
+  .quest-head { display: flex; align-items: center; gap: 12px; padding: 12px 18px; background: var(--panel-2); border-bottom: 4px solid var(--line); }
+  .quest-head .ico { font-size: 26px; }
+  .quest-head h2 { font-size: 20px; }
+  .quest-head .tag { margin-left: auto; font: 700 13px var(--mono); color: var(--night); background: var(--gold); padding: 3px 10px; white-space: nowrap; }
+  .path { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 26px; padding: 22px 26px 26px; }
+  .node { position: relative; background: #0d1330; border: 3px solid var(--green); padding: 12px 12px 10px; min-height: 104px; }
+  .node::after { content: "▶"; position: absolute; right: -21px; top: 50%; transform: translateY(-50%); color: var(--gold); font-size: 13px; }
+  .node:nth-child(4n)::after, .node:last-child::after { content: ""; }
+  .node .clear { font: 700 11px var(--mono); color: var(--night); background: var(--green); padding: 1px 6px; display: inline-block; letter-spacing: .08em; }
+  .node .date { float: right; font: 12px var(--mono); color: var(--muted); }
+  .node p { font-size: 14px; letter-spacing: -.02em; font-weight: 700; margin-top: 8px; word-break: keep-all; }
+  .node small { display: block; font-size: 12.5px; color: var(--sky); font-weight: 400; margin-top: 3px; word-break: keep-all; }
+  .node.lock { border: 3px dashed var(--lock); background: transparent; display: grid; place-items: center; text-align: center; color: var(--lock); }
+  .node.lock b { font: 700 26px var(--mono); display: block; letter-spacing: .2em; }
+  .node.lock span { font-size: 12.5px; }
+
+  /* 스킬 카드 */
+  .skill { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; margin: 0 26px 26px; padding: 14px 18px; border: 3px solid var(--blue); background: #0d1740; }
+  .skill .big { font: 700 30px var(--mono); color: var(--sky); white-space: nowrap; }
+  .skill .big small { display: block; font: 12px var(--mono); color: var(--gold); letter-spacing: .2em; }
+  .skill p { font-size: 14px; color: var(--text); word-break: keep-all; }
+  .skill p span { color: var(--muted); font-size: 12.5px; display: block; margin-top: 2px; }
+
+  /* 두루마리 */
+  .scrolls { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 26px 26px; padding: 14px 16px; border: 3px solid var(--line); background: #0d1330; align-items: center; }
+  .scrolls span { font-size: 22px; line-height: 1; }
+  .scrolls em { font-style: normal; font-size: 13.5px; color: var(--muted); margin-left: 10px; }
+
+  .foot { text-align: center; color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .foot b { color: var(--gold); font-family: var(--mono); }
+  .foot a { color: var(--sky); }
+
+  @media (max-width: 820px) {
+    .path { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 22px; padding: 18px; }
+    .node:nth-child(4n)::after { content: "▶"; }
+    .node:nth-child(2n)::after, .node:last-child::after { content: ""; }
+    .player { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .pinfo { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(-n+2) { border-bottom: 4px solid var(--line); }
+    .skill { grid-template-columns: 1fr; margin: 0 18px 18px; }
+    .scrolls { margin: 0 18px 18px; }
+  }
+  @media (max-width: 520px) {
+    body { padding: 18px 6px 40px; }
+    .path { grid-template-columns: 1fr; gap: 22px; }
+    .node { min-height: 0; }
+    .node::after, .node:nth-child(2n)::after, .node:nth-child(4n)::after { content: "▼"; right: 50%; top: auto; bottom: -20px; transform: translateX(50%); }
+    .node:last-child::after { content: ""; }
+    .quest-head h2 { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .title .press, .sprite svg { animation: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="box title">
+    <div class="small">HIDDEN PAGE FOUND</div>
+    <h1>DRANVI<br>QUEST LOG</h1>
+    <div class="sub">드란비가 지금까지 깬 퀘스트</div>
+    <div class="press">▼ SCROLL TO START ▼</div>
+  </header>
+
+  <section class="box">
+    <div class="player">
+      <div class="sprite" aria-hidden="true"><svg id="sprite" viewBox="0 0 16 16"></svg></div>
+      <div>
+        <div class="pname">DRANVI <span>주식회사 드란비</span></div>
+        <div class="pinfo">
+          <div><b>직업</b>딥테크 AI 런타임 인프라 스타트업</div>
+          <div><b>본거지</b>판교 스타트업캠퍼스</div>
+          <div><b>시작</b>2026.07.03 법인 설립</div>
+          <div><b>플레이</b><span id="days">-</span>일째</div>
+          <div><b>주무기</b>큐넬(CUENEL)</div>
+          <div><b>길드</b>NVIDIA Inception 프로그램 멤버</div>
+        </div>
+        <div class="bar"><i id="exp"></i><em id="exptext">EXP</em></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n" id="lv">0</div><div class="l">깬 퀘스트</div></div>
+      <div class="stat"><div class="n">6</div><div class="l">트로피</div></div>
+      <div class="stat"><div class="n">20</div><div class="l">특허 출원</div></div>
+      <div class="stat"><div class="n">7</div><div class="l">유상 계약</div></div>
+    </div>
+  </section>
+
+  <section class="box">
+    <div class="quest-head"><span class="ico">🏢</span><h2>회사 세우기</h2><span class="tag">MAIN QUEST</span></div>
+    <ol class="path">
+      <li class="node done"><span class="clear">CLEAR</span><span class="date">07.03</span><p>법인 설립<small>주식회사 드란비</small></p></li>
+      <li class="node done"><span class="clear">CLEAR</span><span class="date">08.04</span><p>여성기업 확인</p></li>
+      <li class="node done"><span class="clear">CLEAR</span><span class="date">08.10</span><p>창업기업 확인</p></li>
+      <li class="node done"><span class="clear">CLEAR</span><span class="date">08.27</span><p>연구개발전담부서 인정<small>한국산업기술진흥협회</small></p></li>
+      <li class="node done"><span class="clear">CLEAR</span><span class="date">10.14</span><p>벤처기업 확인<small>혁신성장유형 · 설립 103일</small></p></li>
+      <li class="node done"><span class="clear">CLEAR</span><span class="date">11.09</span><p>SW사업자 신고 확인</p></li>
+      <li class="node done"><span class="clear">CLEAR</span><span class="date">11.10</span><p>나라장터 조달업체 등록<small>입찰참가자격 승인</small></p></li>
+      <li class="node done"><span class="clear">CLEAR</span><span class="date">12.18</span><p>한국여성벤처협회 정회원</p></li>
+      <li class="node lock"><div><b>???</b><span>🔒 다음 퀘스트</span></div></li>
+    </ol>
+  </section>
+
+  <section class="box">
+    <div class="quest-head"><span class="ico">⚔️</span><h2>큐넬 키우기</h2><span class="tag">PRODUCT</span></div>
+    <ol class="path">
+      <li class="node done"><span class="clear">CLEAR</span><span class="date">07</span><p>독립 제3자 기술검증</p></li>
+      <li class="node done"><span class="clear">CLEAR</span><span class="date">09</span><p>서버급 GPU 실증<small>H100 · A100 · L40S</small></p></li>
+      <li class="node done"><span class="clear">CLEAR</span><span class="date">10</span><p>설치형 Runtime 1.0 개발</p></li>
+      <li class="node done"><span class="clear">CLEAR</span><span class="date">11.28</span><p>이름 얻기: 큐넬(CUENEL)<small>제품명 확정 · 상표 출원</small></p></li>
+      <li class="node done"><span class="clear">CLEAR</span><span class="date">12</span><p>AI 데이터센터 현장 실증<small>포항테크노파크 테스트베드</small></p></li>
+      <li class="node lock"><div><b>???</b><span>🔒 다음 퀘스트</span></div></li>
+      <li class="node lock"><div><b>???</b><span>🔒 잠김</span></div></li>
+    </ol>
+    <div class="skill">
+      <div class="big"><small>SKILL</small>전력 8~12% 절감</div>
+      <p>평균 GPU 전력 8~12% 절감
+        <span>데이터센터 GPU(H100 · A100 · L40S) 8~10% · RTX 4080 SUPER 12.0% · 자체 실증, 선정 운영점 기준. 장비와 부하에 따라 다를 수 있습니다.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="box">
+    <div class="quest-head"><span class="ico">📜</span><h2>특허 두루마리 모으기</h2><span class="tag">20 / ???</span></div>
+    <ol class="path">
+      <li class="node done"><span class="clear">CLEAR</span><p>미국 가출원 6건</p></li>
+      <li class="node done"><span class="clear">CLEAR</span><p>국내 출원 12건</p></li>
+      <li class="node done"><span class="clear">CLEAR</span><p>PCT 국제출원 2건</p></li>
+      <li class="node lock"><div><b>???</b><span>🔒 다음 퀘스트</span></div></li>
+    </ol>
+    <div class="scrolls" id="scrolls" aria-label="특허 출원 20건"></div>
+  </section>
+
+  <section class="box">
+    <div class="quest-head"><span class="ico">🏆</span><h2>트로피 모으기</h2><span class="tag">6 TROPHIES</span></div>
+    <ol class="path">
+      <li class="node done"><span class="clear">CLEAR</span><span class="date">07.10</span><p>만우도전상(효성그룹)<small>K-기업가정신 창업경진대회</small></p></li>
+      <li class="node done"><span class="clear">CLEAR</span><span class="date">10.02</span><p>한국연구재단 이사장상<small>학생창업 페스티벌 우수상</small></p></li>
+      <li class="node done"><span class="clear">CLEAR</span><span class="date">10.08</span><p>ICT 전국 공모전 대상<small>부총리 겸 과기정통부 장관상</small></p></li>
+      <li class="node done"><span class="clear">CLEAR</span><span class="date">10.29</span><p>수원특례시장상<small>창업오디션 최우수상</small></p></li>
+      <li class="node done"><span class="clear">CLEAR</span><span class="date">11.26</span><p>롯데 청년기업가대상 장려상<small>제3회 신격호 롯데 청년기업가대상</small></p></li>
+      <li class="node done"><span class="clear">CLEAR</span><span class="date">12.03</span><p>중소벤처기업부 장관상<small>여성벤처 성장챌린지 우수상</small></p></li>
+      <li class="node lock"><div><b>???</b><span>🔒 일곱 번째 도전 중</span></div></li>
+    </ol>
+  </section>
+
+  <section class="box">
+    <div class="quest-head"><span class="ico">🤝</span><h2>고객 만나기</h2><span class="tag">7 CONTRACTS</span></div>
+    <ol class="path">
+      <li class="node done"><span class="clear">CLEAR</span><p>첫 유상 PoC 계약<small>산업용 IoT 분야</small></p></li>
+      <li class="node done"><span class="clear">CLEAR</span><p>첫 PoC 완료<small>같은 고객의 후속 계약으로</small></p></li>
+      <li class="node done"><span class="clear">CLEAR</span><p>두 번째 고객사<small>산업안전 분야</small></p></li>
+      <li class="node done"><span class="clear">CLEAR</span><span class="date">12</span><p>유상 계약 7건<small>고객사 2곳 · 후속 계약 5건</small></p></li>
+      <li class="node lock"><div><b>???</b><span>🔒 다음 퀘스트</span></div></li>
+    </ol>
+  </section>
+
+  <p class="foot">숨겨진 페이지를 찾으셨네요. <b>TO BE CONTINUED ▶</b><br>
+    <a href="https://dranvi.com/">dranvi.com 으로 돌아가기</a> · 2026.12 기준</p>
+</div>
+
+<script>
+  // 픽셀 캐릭터(칩 용사)
+  var rows = [
+    "................",
+    "...g.g.g.g.g....",
+    "..bbbbbbbbbbb...",
+    "..bBBBBBBBBBb...",
+    "g.bBBBBBBBBBb.g.",
+    "..bBwwBBBwwBb...",
+    "g.bBwkBBBwkBb.g.",
+    "..bBBBBBBBBBb...",
+    "g.bBpBBBBBpBb.g.",
+    "..bBBkkkkkBBb...",
+    "..bBBBBBBBBBb...",
+    "..bbbbbbbbbbb...",
+    "...g.g.g.g.g....",
+    "....k.....k.....",
+    "...kk.....kk....",
+    "................"
+  ];
+  var colors = { b: "#1e3a8a", B: "#3b82f6", w: "#ffffff", k: "#0b1026", g: "#f6c945", p: "#f9a8d4" };
+  var svg = document.getElementById("sprite"), out = "";
+  rows.forEach(function (r, y) {
+    r.split("").forEach(function (c, x) {
+      if (colors[c]) out += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + colors[c] + '"/>';
+    });
+  });
+  svg.innerHTML = out;
+
+  // 깬 퀘스트 수·경험치
+  var done = document.querySelectorAll(".node.done").length;
+  var all = document.querySelectorAll(".node").length;
+  document.getElementById("lv").textContent = done;
+  document.getElementById("exptext").textContent = "EXP " + done + " / " + all;
+  setTimeout(function () { document.getElementById("exp").style.width = Math.round(done / all * 100) + "%"; }, 200);
+
+  // 플레이 일수 (법인 설립일부터)
+  var start = new Date(2026, 6, 3), now = new Date();
+  document.getElementById("days").textContent = Math.max(1, Math.floor((now - start) / 86400000) + 1);
+
+  // 두루마리 20개
+  var s = "";
+  for (var i = 0; i < 20; i++) s += "<span>📜</span>";
+  document.getElementById("scrolls").innerHTML = s + "<em>출원 20건 = 국내 12 · PCT 2 · 미국 가출원 6</em>";
+</script>
+</body>
+</html>
