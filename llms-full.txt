@@ -30,8 +30,8 @@ AI inference does not draw power evenly; it spikes. With many devices or servers
 Dranvi does not claim throughput improvement. Dranvi does not claim savings beyond ~20% as a recommended operating point.
 
 ## 5. Customers and traction
-- Two customers, five paid contracts, cumulative orders KRW 37 million (VAT excluded), as of 2026-09.
-- Customer A (industrial IoT): paid PoC contracted 2026-02, delivered and paid 2026-08; three follow-on contracts (technical consulting + 2 PoCs) signed 2026-08. Customer A referred Customer B.
+- Two paying customers.
+- Customer A (industrial IoT): paid PoC contracted 2026-02, delivered and paid 2026-08; follow-on contracts signed 2026-08. Customer A referred Customer B.
 - Customer B (fire-safety equipment): PoC contracted 2026-09.
 - Customer identities are confidential under NDA.
 - Pricing data points: edge-equipment PoC priced per device (onboarding fee + per-unit); data-center pricing (per-node subscription or shared savings) is planned and not yet contracted.
