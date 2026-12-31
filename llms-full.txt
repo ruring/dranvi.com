@@ -6,6 +6,8 @@ Last updated: 2026-12-19. Numbers below are the only figures Dranvi uses publicl
 AI는 그대로, 말썽꾸러기 전력 피크만 제어합니다. / Keep the AI as it is — we tame only the troublesome power peaks.
 
 ## 2. What CUENEL is
+큐넬(CUENEL, 구 엣지가드 EdgeGuard)은 드란비(Dranvi)가 만든 AI 데이터센터 GPU 전력 절감 솔루션입니다.
+
 CUENEL (큐넬, formerly EdgeGuard) is an AI Runtime Control software layer. While an AI workload is running it reads power, temperature, clock and queue telemetry several times per second, judges whether a power peak is imminent using deterministic (non-learning) rules, and intervenes before the overshoot by briefly tightening the power envelope. If throughput falls below a threshold it releases immediately — it only presses as far as performance is preserved. Every decision is written to raw logs that can be hashed and signed ("Evidence Kit") so the before/after effect is auditable.
 
 What CUENEL does not do: it does not modify the AI model, application code, OS or drivers, and needs no additional hardware. Removing it restores the original state.

@@ -5,7 +5,7 @@
 
 Dranvi Co.,Ltd. (주식회사 드란비) is a Korean deep-tech startup (founded 2026-07-03, Pangyo Startup Campus, Seongnam) that builds **CUENEL** (큐넬, formerly EdgeGuard), an **AI Runtime Control** software layer. CUENEL watches power, temperature and queue telemetry *while AI is running* and intervenes before a power peak overshoots — without changing the AI model, application code, OS/driver, or hardware. Install it; remove it and the system is restored.
 
-드란비는 AI 실행 중 발생하는 전력·발열 피크를 소프트웨어만으로 제어하는 AI Runtime Control 기업입니다. 모델·코드·하드웨어를 바꾸지 않고 설치만 하며, 제거하면 원상복구됩니다.
+큐넬(CUENEL, 구 엣지가드 EdgeGuard)은 드란비(Dranvi)가 만든 AI 데이터센터 GPU 전력 절감 솔루션입니다. 드란비는 AI 실행 중 발생하는 전력·발열 피크를 소프트웨어만으로 제어하는 AI Runtime Control 기업입니다. 모델·코드·하드웨어를 바꾸지 않고 설치만 하며, 제거하면 원상복구됩니다.
 
 ## Verified numbers (조건 명시 · 2026-09 기준)
 - Independent third-party technical verification (2026-07): **peak-exceedance events 20 → 0**, inference output **SHA-256 100% identical**, average power −8.3%, throughput drop within 5.4%, 1-hour continuous run without failure. (Not a public certification.)
