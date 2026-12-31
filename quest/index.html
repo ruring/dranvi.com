@@ -161,7 +161,7 @@
     <div class="stats">
       <div class="stat"><div class="n" id="lv">0</div><div class="l">깬 퀘스트</div></div>
       <div class="stat"><div class="n">6</div><div class="l">트로피</div></div>
-      <div class="stat"><div class="n">20</div><div class="l">특허 출원</div></div>
+      <div class="stat"><div class="n">22</div><div class="l">특허 출원</div></div>
       <div class="stat"><div class="n">2</div><div class="l">고객사</div></div>
     </div>
   </section>
@@ -201,14 +201,14 @@
   </section>
 
   <section class="box">
-    <div class="quest-head"><span class="ico">📜</span><h2>특허 두루마리 모으기</h2><span class="tag">20 / ???</span></div>
+    <div class="quest-head"><span class="ico">📜</span><h2>특허 두루마리 모으기</h2><span class="tag">22 / ???</span></div>
     <ol class="path">
       <li class="node done"><span class="clear">CLEAR</span><p>미국 가출원 6건</p></li>
-      <li class="node done"><span class="clear">CLEAR</span><p>국내 출원 12건</p></li>
-      <li class="node done"><span class="clear">CLEAR</span><p>PCT 국제출원 2건</p></li>
+      <li class="node done"><span class="clear">CLEAR</span><p>국내 출원 13건</p></li>
+      <li class="node done"><span class="clear">CLEAR</span><p>PCT 국제출원 3건</p></li>
       <li class="node lock"><div><b>???</b><span>🔒 다음 퀘스트</span></div></li>
     </ol>
-    <div class="scrolls" id="scrolls" aria-label="특허 출원 20건"></div>
+    <div class="scrolls" id="scrolls" aria-label="특허 출원 22건"></div>
   </section>
 
   <section class="box">
@@ -278,10 +278,10 @@
   var start = new Date(2026, 6, 3), now = new Date();
   document.getElementById("days").textContent = Math.max(1, Math.floor((now - start) / 86400000) + 1);
 
-  // 두루마리 20개
+  // 두루마리 22개
   var s = "";
-  for (var i = 0; i < 20; i++) s += "<span>📜</span>";
-  document.getElementById("scrolls").innerHTML = s + "<em>출원 20건 = 국내 12 · PCT 2 · 미국 가출원 6</em>";
+  for (var i = 0; i < 22; i++) s += "<span>📜</span>";
+  document.getElementById("scrolls").innerHTML = s + "<em>출원 22건 = 국내 13 · PCT 3 · 미국 가출원 6</em>";
 </script>
 </body>
 </html>
